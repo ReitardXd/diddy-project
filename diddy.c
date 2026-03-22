@@ -302,7 +302,7 @@ void list_guests() {
   const char *home = getenv("HOME");
   snprintf(path, sizeof(path), "%s/.diddy_guests", home ? home : ".");
   FILE *f = fopen(path, "r");
-  if (!f) {
+ if (!f) {
     printf("No guests yet. Diddy's parties are empty... for now.\n");
     return;
   }
@@ -316,6 +316,17 @@ void list_guests() {
   fclose(f);
   if (count == 1) printf("  (none yet)\n");
 }
+void diddy_ascii() {
+    printf("\033[35m"); // purple (change number if you want)
+
+    FILE *f = fopen("diddy.txt", "r");
+    char ch;
+    while ((ch = fgetc(f)) != EOF)
+        putchar(ch);
+    fclose(f);
+
+    printf("\033[0m"); // reset color
+}
 
 void diddy_quote() {
   char path[512];
@@ -327,7 +338,6 @@ void diddy_quote() {
     printf("❌  No quotes file found. Put your quotes in ~/.diddy_quotes.txt\n");
     return;
   }
-
   char lines[256][512];
   int count = 0;
   while (count < 256 && fgets(lines[count], sizeof(lines[count]), f)) {
@@ -348,6 +358,7 @@ void show_help() {
   printf("  -quote                Print a random Diddy quote\n");
   printf("  -height               Show Diddy's height\n");
   printf("  -load                 Run diddy loading animation\n");
+  printf("  -pic                  Prints a picture of diddy in ascii\n");
   printf("  -diddy-bestfriend     Show Diddy's bestfriend\n");
   printf("  -add-guest <name>     Add a guest to Diddy's party list\n");
   printf("  -list-guests          List all of Diddy's party guests\n");
@@ -359,8 +370,10 @@ void show_help() {
 
 int main(int argc, char *argv[]) {
   if (argc == 1) { show_loader(); return 0; }
-
-  if (strcmp(argv[1], "-quote") == 0) {
+    if (strcmp(argv[1], "-pic") == 0) {
+    diddy_ascii();
+  }
+   else if (strcmp(argv[1], "-quote") == 0) {
     diddy_quote();
   } else if (strcmp(argv[1], "-diddy-bestfriend") == 0) {
     show_bestfriend();
